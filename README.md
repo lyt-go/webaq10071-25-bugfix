@@ -15,7 +15,8 @@
 │   ├── src/views/WorkbenchView.vue|tsx  全部模块共享工作台
 │   ├── src/domain/           每个模块独立数据计算与状态逻辑
 │   ├── src/api/local-service.ts   本地数据服务：列表、筛选、动作流转、导出
-│   ├── src/data/             模块元数据 / 示例数据 / localStorage 持久化
+│   ├── src/components/ObservationPanel.vue  工作台的剖面观察交接核对
+│   ├── src/data/             模块元数据 / 示例数据 / localStorage 持久化 / 观察轮次交接
 │   └── vite.config.ts        dev server 配置（open: false，无 /api 代理）
 ├── .gitignore
 └── docker-compose.yml
@@ -60,6 +61,20 @@ npm run build
 | 聚合分析 | `summary` | 聚合分析 | 页面路径、采样次数、中位耗时 |
 | 阈值监控 | `threshold` | 阈值监控 | 指标名称、预设阈值、达标判定 |
 | 导出报告 | `export` | 导出报告 | 报告格式、覆盖日期、生成时刻 |
+
+## 沿线剖面观察交接
+
+现场图册（`/desk.html`）点「查看沿线剖面」时动态加载 `profile.js` 分包并画出三段路线，
+同一轮观察登记在 `load-timeline:observations` 里，带一份原回执（如 `OBS-0001`）。
+
+- 分包响应中断时，图册在 500 毫秒内给出可操作提示：重试，或从工作台打开同一轮的继续入口。
+- 工作台的「沿线剖面观察交接」面板列出每一轮的发起页面、接手页面、状态与可核对结果，
+  并可从 `/timeline` 或运营概览直接打开同一轮的继续入口。
+- 一轮只有一个接手页面；同一份原回执最多保留一个可比较结果，其他页面画出的路线仍可查看，
+  但只作为旁证留存，不占用原回执。
+- 只关闭未接手的标签不影响已接手的原轮；结束某一轮后，迟到的剖面只作查看，
+  不会让这一轮重新成为成功实测。
+- 正常打开（不带 `?continue=1`）的呈现不变：容器里仍是一张有序列表，三段路线按顺序列出。
 
 ## 约定
 

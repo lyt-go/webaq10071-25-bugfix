@@ -1,10 +1,6 @@
-const segments = [['北坡', 116, 238], ['山脊', 238, 351], ['东谷', 351, 127]];
+import { renderRouteList, segmentsAsData } from './route.js';
+
+// 剖面分包：被 desk.js 动态 import。渲染结果保持为容器内的一张有序列表，三段路线按顺序列出。
 export function renderProfile(container) {
-  const list = document.createElement('ol');
-  for (const [name, start, finish] of segments) {
-    const row = document.createElement('li');
-    row.textContent = `${name}：${start} 至 ${finish} 米`;
-    list.append(row);
-  }
-  container.replaceChildren(list);
+  return renderRouteList(container, segmentsAsData());
 }

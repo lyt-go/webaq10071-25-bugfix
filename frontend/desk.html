@@ -1,3 +1,40 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场路线图册</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场路线图册</h1><p>北岭步道 · 三段观察路线</p><button id="open">查看沿线剖面</button><section id="profile" aria-live="polite"></section></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场路线图册</title>
+    <style>
+      body { margin: 0; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f6f8fb; color: #1f2937; }
+      nav { padding: 10px 16px; background: #101828; }
+      nav a { color: #cbd5e1; text-decoration: none; font-size: 13px; }
+      main { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
+      h1 { font-size: 22px; margin: 0 0 4px; }
+      .subtitle { color: #64748b; font-size: 13px; margin: 0 0 18px; }
+      button { border: 1px solid #d8dee6; background: #fff; border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+      button.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+      #observation-status { margin: 14px 0; font-size: 13px; min-height: 20px; }
+      #observation-status .notice { border: 1px solid #f0c36d; background: #fff8e6; border-radius: 8px; padding: 12px 14px; }
+      #observation-status .notice.error { border-color: #f3b4ae; background: #fff1f0; }
+      #observation-status .notice strong { display: block; margin-bottom: 6px; }
+      #observation-status .notice a { color: #1f6feb; }
+      #observation-status .actions { margin-top: 8px; display: flex; gap: 10px; align-items: center; }
+      #observation-status .meta { color: #64748b; font-size: 12px; margin-top: 6px; }
+      #profile ol { background: #fff; border: 1px solid #d8dee6; border-radius: 8px; padding: 14px 20px 14px 36px; }
+      #profile li { padding: 5px 0; font-size: 14px; }
+      #profile .route-title { font-weight: 600; margin: 0 0 8px; font-size: 14px; }
+      .hidden { display: none; }
+    </style>
+  </head>
+  <body>
+    <nav><a href="/">返回工作台</a></nav>
+    <main>
+      <h1>现场路线图册</h1>
+      <p class="subtitle">北岭步道 · 三段观察路线</p>
+      <button id="open" class="primary" type="button">查看沿线剖面</button>
+      <section id="observation-status" aria-live="polite"></section>
+      <section id="profile" aria-live="polite"></section>
+    </main>
+    <script type="module" src="./desk.js"></script>
+  </body>
+</html>

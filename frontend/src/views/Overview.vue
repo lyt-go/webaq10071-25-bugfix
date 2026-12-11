@@ -11,6 +11,8 @@
         <button class="btn" type="button" @click="downloadCsv">导出CSV</button>
       </div>
     </header>
+    <ObservationPanel module-key="timeline" />
+
     <div class="stat-row">
       <article v-for="card in cards" :key="card.label" class="stat-card">
         <span class="stat-label">{{ card.label }}</span>
@@ -73,6 +75,7 @@ import {
   downloadCrossModuleCsv,
 } from '@/api/local-service'
 import type { OverviewResult } from '@/data/types'
+import ObservationPanel from '@/components/ObservationPanel.vue'
 
 const cards = ref<OverviewResult['cards']>([])
 const moduleRows = ref<OverviewResult['modules']>([])
